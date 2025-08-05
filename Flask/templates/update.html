@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 form-container p-4 border rounded bg-white shadow-sm">
+      <form action="/update/{{ todo.sno }}" method="POST">
+        <h3 class="mb-4 text-center"><i class="fas fa-edit mr-2 text-primary"></i>Update Todo</h3>
+
+        <div class="form-group">
+          <label for="title">Todo Title</label>
+          <input type="text" class="form-control" name="title" id="title" value="{{ todo.title }}" required>
+        </div>
+
+        <div class="form-group">
+          <label for="desc">Description</label>
+          <input type="text" class="form-control" name="desc" id="desc" value="{{ todo.desc }}" required>
+        </div>
+
+        <div class="form-group">
+          <label for="priority">Priority</label>
+          <select class="form-control" name="priority" id="priority" required>
+            <option value="High" {% if todo.priority == 'High' %}selected{% endif %}>High</option>
+            <option value="Medium" {% if todo.priority == 'Medium' %}selected{% endif %}>Medium</option>
+            <option value="Low" {% if todo.priority == 'Low' %}selected{% endif %}>Low</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="due_date">Due Date</label>
+          <input type="date" class="form-control" name="due_date" id="due_date"
+                 value="{{ todo.due_date if todo.due_date else '' }}">
+        </div>
+
+        <button type="submit" class="btn btn-dark btn-block">
+          <i class="fas fa-save mr-1"></i>Update
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

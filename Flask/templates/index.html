@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% block body %}
+
+<style>
+  body {
+    background: linear-gradient(to right, #f1f2f6, #dfe4ea);
+    min-height: 100vh;
+  }
+  .form-container, .table-container {
+    transition: transform 0.3s ease;
+  }
+  .form-container:hover, .table-container:hover {
+    transform: scale(1.01);
+  }
+  .logout-btn {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+  }
+</style>
+
+<div class="container mt-5 position-relative">
+  <a href="{{ url_for('logout') }}" class="btn btn-danger logout-btn">
+    <i class="fas fa-sign-out-alt"></i> Logout
+  </a>
+
+  <div class="row justify-content-center">
+    <div class="col-md-6 form-container p-4 border rounded bg-white shadow">
+      <form action="{{ url_for('add') }}" method="POST">
+        <h3 class="mb-4 text-center text-warning">
+          <i class="fas fa-plus-circle mr-2"></i>Add a Todo
+        </h3>
+
+        <div class="form-group">
+          <label for="title">Todo Title</label>
+          <input type="text" class="form-control" name="title" id="title" required>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <input type="text" class="form-control" name="description" id="description" required>
+        </div>
+
+        <div class="form-group">
+          <label for="priority">Priority <small>(leave blank to auto-predict)</small></label>
+          <select class="form-control" name="priority" id="priority">
+            <option value="auto" selected>Auto Predict</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="due_date">Due Date</label>
+          <input type="date" class="form-control" name="due_date" id="due_date">
+        </div>
+
+        <button type="submit" class="btn btn-dark btn-block mt-3">
+          <i class="fas fa-paper-plane mr-1"></i> Submit
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="mt-5 table-container p-4 bg-white rounded shadow">
+    <h4 class="text-dark">
+      <i class="fas fa-tasks mr-2"></i>Your Todos
+    </h4>
+
+    {% if tasks|length == 0 %}
+      <div class="alert alert-secondary mt-3" role="alert">
+        <i class="fas fa-info-circle mr-1"></i>No Todos Found! Add your first todo.
+      </div>
+    {% else %}
+      <div class="table-responsive mt-3">
+        <table class="table table-bordered table-hover">
+          <thead class="thead-dark">
+            <tr>
+              <th>#</th>
+              <th>Title</th>
+              <th>Description</th>
+              <th>Priority</th>
+              <th>Due Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for task in tasks %}
+              <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ task.title }}</td>
+                <td>{{ task.description }}</td>
+                <td>
+                  {% if task.priority == 'High' %}
+                    <span class="badge badge-danger">High</span>
+                  {% elif task.priority == 'Medium' %}
+                    <span class="badge badge-warning text-dark">Medium</span>
+                  {% else %}
+                    <span class="badge badge-success">Low</span>
+                  {% endif %}
+                </td>
+                <td>{{ task.due_date if task.due_date else '-' }}</td>
+                <td>
+                  <a href="{{ url_for('update', id=task.id) }}" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-edit"></i>
+                  </a>
+                  <a href="{{ url_for('delete', id=task.id) }}" class="btn btn-sm btn-outline-danger ml-2">
+                    <i class="fas fa-trash-alt"></i>
+                  </a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
